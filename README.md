@@ -2,6 +2,8 @@
 
 A persistent React Three Fiber environment layered beneath an editorial, terminal-inspired portfolio. Built for **Adhavan T S B**, Full Stack Developer and Data Engineer based in Chennai, India.
 
+**Live site:** https://adhavantsb.github.io/adhavan-cosmos-mousescroll/
+
 The experience follows a seven-stop scroll journey: Hero, About, Projects, Skills, Journey, Community and Contact. The 3D camera, lighting and geometry shift with each section while the DOM content animates in a fixed overlay.
 
 ## Stack
