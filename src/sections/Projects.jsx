@@ -1,0 +1,375 @@
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Code, ExternalLink, ArrowUpRight, Maximize2, X, Lock } from "lucide-react";
+import { featuredProjects, projectMeta } from "../data/projects";
+import { siteConfig } from "../data/config";
+import GithubIcon from "../components/icons/GithubIcon";
+
+const projects = featuredProjects.map((id) => ({ id, ...projectMeta[id] }));
+
+const DetailBlock = ({ title, children }) => (
+  <div className="mb-6">
+    <div className="font-mono text-[10px] text-gray-600 tracking-widest uppercase mb-2">{title}</div>
+    <p className="text-gray-400 text-sm font-light leading-relaxed">{children}</p>
+  </div>
+);
+
+/* ─── Project Detail Modal ──────────────────────────────── */
+const ProjectModal = ({ project, onClose }) => {
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  if (!project) return null;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 flex items-center justify-center px-4 sm:px-6 py-6"
+      onClick={onClose}
+    >
+      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
+
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${project.displayName} project details`}
+        initial={{ opacity: 0, scale: 0.92, y: 30 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.92, y: 30 }}
+        transition={{ duration: 0.35, ease: [0.25, 1, 0.5, 1] }}
+        onClick={(e) => e.stopPropagation()}
+        className="relative glass-panel rounded-2xl border border-white/10 max-w-2xl w-full max-h-[88vh] overflow-y-auto hide-scrollbar p-6 sm:p-10"
+      >
+        <button
+          onClick={onClose}
+          aria-label="Close project details"
+          className="absolute top-4 right-4 w-10 h-10 rounded-full border border-white/10 bg-black/40 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-all z-10"
+        >
+          <X size={16} />
+        </button>
+
+        {project.cover && (
+          <div className="mb-6 -mx-1 rounded-xl overflow-hidden border border-white/10 bg-black/30">
+            <img src={project.cover} alt={project.coverAlt} className="w-full h-auto" loading="lazy" />
+            <div className="flex items-center justify-between px-3 py-2 border-t border-white/[0.06]">
+              <span className="font-mono text-[9px] text-gray-600 uppercase tracking-widest">Concept preview</span>
+              <span className="font-mono text-[9px] text-gray-600 uppercase tracking-widest">{project.year}</span>
+            </div>
+          </div>
+        )}
+
+        <div className="inline-block font-mono text-[10px] tracking-[0.25em] uppercase text-sys-cyan/80 bg-sys-cyan/8 border border-sys-cyan/15 px-3 py-1.5 rounded-full mb-5">
+          {project.category}
+        </div>
+
+        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+          {project.displayName}
+        </h2>
+
+        <p className="text-gray-400 text-base font-light leading-relaxed mb-8">
+          {project.description}
+        </p>
+
+        <DetailBlock title="Problem">{project.problem}</DetailBlock>
+        <DetailBlock title="Architecture">{project.architecture}</DetailBlock>
+        <DetailBlock title="My contribution">{project.contribution}</DetailBlock>
+
+        {project.features && (
+          <div className="mb-8">
+            <div className="font-mono text-[10px] text-gray-600 tracking-widest uppercase mb-4">Key Features</div>
+            <div className="space-y-3">
+              {project.features.map((f, i) => (
+                <motion.div
+                  key={f}
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.1 + i * 0.08, duration: 0.3 }}
+                  className="flex items-center gap-3"
+                >
+                  <div className="w-6 h-px bg-gradient-to-r from-sys-cyan to-transparent flex-shrink-0" />
+                  <span className="text-white/80 text-sm font-mono">{f}</span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="mb-8">
+          <div className="font-mono text-[10px] text-gray-600 tracking-widest uppercase mb-4">Tech Stack</div>
+          <div className="flex flex-wrap gap-2">
+            {project.tech?.map((t) => (
+              <span
+                key={t}
+                className="font-mono text-xs bg-white/[0.04] border border-white/[0.08] px-3 py-1.5 rounded-lg text-gray-300 uppercase tracking-wider"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-3 pt-6 border-t border-white/[0.06]">
+          {project.html_url && (
+            <a
+              href={project.html_url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`View ${project.displayName} source code on GitHub`}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.03] hover:border-sys-cyan/40 hover:bg-sys-cyan/5 text-gray-300 hover:text-white transition-all duration-200 font-mono text-xs tracking-wider"
+            >
+              <Code size={14} />
+              Source Code
+            </a>
+          )}
+          {project.homepage && (
+            <a
+              href={project.homepage}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`View ${project.displayName} live demo`}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sys-cyan/10 border border-sys-cyan/20 hover:bg-sys-cyan/20 text-sys-cyan transition-all duration-200 font-mono text-xs tracking-wider"
+            >
+              <ExternalLink size={14} />
+              Live Demo
+            </a>
+          )}
+          {project.private && (
+            <span className="inline-flex items-center gap-2 px-5 py-2.5 font-mono text-xs text-gray-500">
+              <Lock size={13} />
+              Private / employer project
+            </span>
+          )}
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};
+
+/* ─── Main Projects Section ─────────────────────────────── */
+const Projects = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  const getColors = (idx) => {
+    if (idx === 0) return { gradient: "from-[#06b6d4] to-[#8b5cf6]" };
+    if (idx === 1) return { gradient: "from-[#8b5cf6] to-[#ec4899]" };
+    if (idx === 2) return { gradient: "from-[#10b981] to-[#3b82f6]" };
+    if (idx === 3) return { gradient: "from-[#f59e0b] to-[#ec4899]" };
+    if (idx === 4) return { gradient: "from-[#3b82f6] to-[#06b6d4]" };
+    return { gradient: "from-[#10b981] to-[#8b5cf6]" };
+  };
+
+  return (
+    <section role="region" aria-label="Selected projects" className="w-full min-h-screen md:min-h-0 md:h-screen flex flex-col items-center justify-start md:justify-center px-4 sm:px-10 md:px-20 py-10 overflow-y-auto md:overflow-y-auto">
+      <div className="w-full max-w-6xl mb-8 flex items-end justify-between px-2 md:px-0">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="flex items-center gap-3 mb-2">
+            <div className="h-px w-12 bg-sys-cyan" />
+            <span className="font-mono text-xs text-sys-cyan tracking-widest uppercase" aria-hidden="true">
+              03 // Work
+            </span>
+            <div className="h-px flex-1 bg-white/5" />
+          </div>
+          <h2 className="text-3xl md:text-5xl font-bold text-white leading-none">
+            Selected <span className="text-gradient">Work.</span>
+          </h2>
+          <div className="h-[2px] w-16 bg-sys-cyan mt-4" />
+        </motion.div>
+
+        <motion.a
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          href={`${siteConfig.socials.github}?tab=repositories`}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="View all repositories on GitHub"
+          className="group hidden md:flex items-center gap-3 border border-white/10 hover:border-sys-cyan/50 bg-white/[0.03] hover:bg-sys-cyan/5 px-6 py-3 rounded-full transition-all duration-300 shadow-lg shadow-black/20"
+        >
+          <GithubIcon size={16} className="text-gray-400 group-hover:text-sys-cyan transition-colors duration-300" />
+          <span className="font-mono text-xs text-gray-400 group-hover:text-white tracking-wider transition-colors duration-300">
+            All Repositories
+          </span>
+          <ExternalLink size={14} className="text-gray-600 group-hover:text-sys-cyan transition-colors duration-300" />
+        </motion.a>
+      </div>
+
+      <div className="flex flex-col md:flex-row gap-6 md:gap-4 w-full max-w-6xl max-h-[75vh] overflow-y-auto md:h-[520px] md:max-h-none md:overflow-x-auto pb-4 hide-scrollbar px-2 md:px-0">
+        {projects.map((p, i) => {
+          const isActive = i === activeIndex;
+          const colors = getColors(i);
+
+          return (
+            <motion.div
+              key={p.id}
+              layout
+              role="button"
+              tabIndex={0}
+              aria-label={`${isActive ? "Selected project" : "Select project"}: ${p.displayName}`}
+              onClick={() => setActiveIndex(i)}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                  e.preventDefault();
+                  setActiveIndex((i + 1) % projects.length);
+                } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                  e.preventDefault();
+                  setActiveIndex((i - 1 + projects.length) % projects.length);
+                } else if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setActiveIndex(i);
+                }
+              }}
+              className={
+                `relative rounded-2xl cursor-pointer flex md:flex-col justify-between flex-shrink-0 transition-colors duration-500 overflow-visible md:overflow-hidden ` +
+                (isActive
+                  ? `w-full md:w-[390px] flex-col h-auto min-h-[420px] md:h-full p-6 pb-6 md:p-8 md:pb-8 bg-gradient-to-br ${colors.gradient} text-white`
+                  : `w-full md:w-[116px] flex-row md:flex-col h-20 md:h-full p-4 pb-6 md:p-5 md:pb-6 bg-white/[0.03] border border-white/10 text-gray-400 hover:bg-white/[0.05] items-center md:items-start`)
+              }
+              transition={{ layout: { duration: 0.45, ease: [0.25, 1, 0.5, 1] } }}
+              whileHover={{ scale: isActive ? 1 : 1.02 }}
+            >
+              <div className={`font-mono font-black select-none pointer-events-none ${isActive ? "text-6xl text-white/10" : "text-4xl text-white/5"}`}>
+                {String(i + 1).padStart(2, "0")}
+              </div>
+
+              <div className="absolute top-4 right-4">
+                <ArrowUpRight size={18} className={isActive ? "text-white/60" : "text-white/15"} />
+              </div>
+
+              {isActive ? (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.15, duration: 0.3 }}
+                  className="relative z-10 mt-2 flex-1 flex flex-col overflow-visible md:overflow-y-auto hide-scrollbar"
+                >
+                  <span className="self-start font-mono text-[10px] tracking-[0.2em] uppercase text-white/50 border border-white/20 px-3 py-1 rounded-full mb-4">
+                    {p.category}
+                  </span>
+
+                  <h3 className="text-xl md:text-2xl font-bold text-white mb-2 leading-tight">
+                    {p.displayName}
+                  </h3>
+
+                  <p className="text-white/60 text-sm md:text-xs font-light leading-relaxed mb-4">
+                    {p.description}
+                  </p>
+
+                  {p.tags && p.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {p.tags.map((tag) => (
+                        <span key={tag} className="inline-block text-xs px-2 py-0.5 rounded-full border border-white/20 bg-white/5 text-white/80">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="h-px bg-white/20 mb-4" />
+
+                  <div className="space-y-2 flex-1">
+                    {p.features?.slice(0, 4).map((f) => (
+                      <div key={f} className="flex items-center gap-2.5">
+                        <div className="w-4 h-px bg-white/40 flex-shrink-0" />
+                        <span className="font-mono text-xs text-white/80">{f}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-white/20">
+                    <div className="flex flex-wrap gap-1.5 mb-4">
+                      {p.tech?.slice(0, 5).map((t) => (
+                        <span key={t} className="font-mono text-[10px] bg-black/20 border border-white/20 px-2.5 py-1 rounded-lg text-white/70 uppercase tracking-wider">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center justify-between mt-auto pt-4">
+                      <div className="flex gap-2">
+                        {p.html_url && (
+                          <a
+                            href={p.html_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            aria-label={`View ${p.displayName} source code on GitHub`}
+                            className="w-11 h-11 md:w-8 md:h-8 rounded-lg border border-white/20 bg-black/20 hover:bg-black/40 flex items-center justify-center text-white/60 hover:text-white transition-all duration-200"
+                          >
+                            <Code size={14} />
+                          </a>
+                        )}
+                        {p.homepage && (
+                          <a
+                            href={p.homepage}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            aria-label={`View ${p.displayName} live demo`}
+                            className="w-11 h-11 md:w-8 md:h-8 rounded-lg border border-white/20 bg-black/20 hover:bg-black/40 flex items-center justify-center text-white/60 hover:text-white transition-all duration-200"
+                          >
+                            <ExternalLink size={14} />
+                          </a>
+                        )}
+                        {p.private && <Lock size={13} className="self-center text-white/40" aria-label="Private project" />}
+                      </div>
+
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedProject(p);
+                        }}
+                        aria-label={`View details for ${p.displayName}`}
+                        className="flex items-center gap-2 font-mono text-xs font-bold text-white border border-white/30 hover:border-white/60 bg-black/20 hover:bg-black/40 px-4 py-3 md:py-2 rounded-xl transition-all duration-200 min-h-[44px] md:min-h-0"
+                      >
+                        Details
+                        <Maximize2 size={11} />
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              ) : (
+                <div className="flex md:flex-col items-center md:items-start justify-center md:justify-end flex-1 md:mt-4 h-full">
+                  <div className="text-base md:text-sm font-semibold text-gray-500 whitespace-nowrap md:rotate-180 md:[writing-mode:vertical-rl] tracking-[0.05em]">
+                    {p.displayName}
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          );
+        })}
+      </div>
+
+      <div className="w-full max-w-6xl mt-4 md:hidden">
+        <a
+          href={`${siteConfig.socials.github}?tab=repositories`}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="View all repositories on GitHub"
+          className="flex items-center gap-2 font-mono text-xs text-gray-500 hover:text-sys-cyan transition-colors"
+        >
+          <GithubIcon size={13} />
+          All Repositories
+          <ExternalLink size={11} />
+        </a>
+      </div>
+
+      <AnimatePresence>
+        {selectedProject && (
+          <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+        )}
+      </AnimatePresence>
+    </section>
+  );
+};
+
+export default Projects;

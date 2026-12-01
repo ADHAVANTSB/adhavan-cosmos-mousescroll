@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Adhavan T S B monogram">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#06b6d4"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#050505"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+  <path d="M14 47 26 17h5l12 30h-6l-2.6-7H22.6L20 47Zm10.2-12h8.6L28.5 23Z" fill="url(#g)"/>
+  <path d="M43 17h5l-6.7 17-2.6-6.4Z" fill="#ffffff" fill-opacity=".85"/>
+</svg>

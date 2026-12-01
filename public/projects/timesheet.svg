@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">TechStar Timesheet Management concept preview</title>
+  <desc id="desc">Timesheet rows, task cards, and a progress clock illustration.</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#06b6d4" stop-opacity=".22"/><stop offset="1" stop-color="#06b6d4" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".04"/></pattern>
+  </defs>
+  <rect width="1200" height="800" fill="#050505"/><rect width="1200" height="800" fill="url(#grid)"/>
+  <ellipse cx="850" cy="280" rx="420" ry="300" fill="url(#glow)"/>
+  <text x="80" y="110" fill="#06b6d4" font-family="JetBrains Mono, monospace" font-size="18" letter-spacing="6">03 / BUSINESS APPLICATION</text>
+  <text x="80" y="705" fill="#ffffff" font-family="Inter, sans-serif" font-size="52" font-weight="700">Timesheet Management</text>
+  <text x="80" y="748" fill="#ffffff" fill-opacity=".45" font-family="JetBrains Mono, monospace" font-size="17" letter-spacing="2">power apps · sharepoint · power fx</text>
+
+  <g transform="translate(590 200)">
+    <rect width="470" height="330" rx="24" fill="#0b0b0d" stroke="#ffffff" stroke-opacity=".12"/>
+    <rect x="0" y="0" width="470" height="58" rx="24" fill="#ffffff" fill-opacity=".03"/>
+    <g fill="#ffffff" fill-opacity=".35" font-family="JetBrains Mono, monospace" font-size="12">
+      <text x="26" y="36">TASK</text><text x="250" y="36">DATE</text><text x="358" y="36">HOURS</text>
+    </g>
+    <g>
+      <rect x="20" y="78" width="430" height="52" rx="12" fill="url(#g)" opacity=".14"/>
+      <rect x="20" y="142" width="430" height="52" rx="12" fill="#ffffff" fill-opacity=".025"/>
+      <rect x="20" y="206" width="430" height="52" rx="12" fill="#ffffff" fill-opacity=".025"/>
+      <rect x="20" y="270" width="430" height="40" rx="10" fill="#ffffff" fill-opacity=".02"/>
+    </g>
+    <g fill="#ffffff" fill-opacity=".65" font-family="Inter, sans-serif" font-size="14">
+      <text x="34" y="110">Dial Care — API integration</text><text x="34" y="174">Sprint planning</text><text x="34" y="238">Fabric pipeline review</text>
+    </g>
+    <g fill="#06b6d4"><rect x="250" y="94" width="62" height="16" rx="8"/><rect x="250" y="158" width="62" height="16" rx="8"/><rect x="250" y="222" width="62" height="16" rx="8"/></g>
+    <g fill="#8b5cf6"><rect x="358" y="94" width="34" height="16" rx="8"/><rect x="358" y="158" width="34" height="16" rx="8"/><rect x="358" y="222" width="34" height="16" rx="8"/></g>
+  </g>
+  <g transform="translate(540 475)" opacity=".95">
+    <circle r="64" fill="#050505" stroke="#ffffff" stroke-opacity=".14"/>
+    <circle r="64" fill="none" stroke="url(#g)" stroke-width="3" stroke-dasharray="255 147" stroke-linecap="round" transform="rotate(-90)"/>
+    <path d="M0-28v28l19 12" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M116-20 148-44" stroke="#06b6d4" stroke-width="2" opacity=".4"/><circle cx="154" cy="-49" r="4" fill="#06b6d4"/>
+    <path d="M-116 26-152 52" stroke="#8b5cf6" stroke-width="2" opacity=".4"/><circle cx="-158" cy="56" r="4" fill="#8b5cf6"/>
+  </g>
+</svg>

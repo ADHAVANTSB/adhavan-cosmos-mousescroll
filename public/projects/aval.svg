@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Aval Speak and Listen concept preview</title>
+  <desc id="desc">A glowing voice orb surrounded by audio waveforms and task cards.</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#06b6d4" stop-opacity=".3"/><stop offset="1" stop-color="#06b6d4" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".04"/></pattern>
+  </defs>
+  <rect width="1200" height="800" fill="#050505"/><rect width="1200" height="800" fill="url(#grid)"/>
+  <ellipse cx="820" cy="360" rx="400" ry="330" fill="url(#glow)"/>
+  <text x="80" y="110" fill="#06b6d4" font-family="JetBrains Mono, monospace" font-size="18" letter-spacing="6">05 / AI APPLICATION</text>
+  <text x="80" y="705" fill="#ffffff" font-family="Inter, sans-serif" font-size="58" font-weight="700">Aval Speak &amp; Listen</text>
+  <text x="80" y="748" fill="#ffffff" fill-opacity=".45" font-family="JetBrains Mono, monospace" font-size="17" letter-spacing="2">voice-first personal assistant</text>
+
+  <g transform="translate(560 250)">
+    <circle r="150" fill="none" stroke="#06b6d4" stroke-opacity=".15"/>
+    <circle r="116" fill="none" stroke="#8b5cf6" stroke-opacity=".25" stroke-dasharray="3 9"/>
+    <circle r="84" fill="url(#g)" opacity=".14"/>
+    <circle r="58" fill="#0b0b0d" stroke="url(#g)" stroke-width="2"/>
+    <g fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round">
+      <path d="M-32 0h8"/><path d="M-18-14v28"/><path d="M-4-28v56"/><path d="M10-18v36"/><path d="M24-8v16"/><path d="M38-22v44"/>
+    </g>
+    <g fill="#06b6d4"><circle cx="150" cy="0" r="5"/><circle cx="-120" cy="-78" r="3"/><circle cx="-130" cy="88" r="3"/></g>
+
+    <g transform="translate(-310 150)">
+      <rect width="224" height="60" rx="14" fill="#0b0b0d" stroke="#ffffff" stroke-opacity=".12"/>
+      <circle cx="30" cy="30" r="10" fill="none" stroke="#06b6d4" stroke-width="2"/>
+      <path d="M30 20v10l7 5" fill="none" stroke="#06b6d4" stroke-width="2"/>
+      <rect x="52" y="18" width="116" height="7" rx="3" fill="#ffffff" fill-opacity=".4"/>
+      <rect x="52" y="34" width="76" height="6" rx="3" fill="#ffffff" fill-opacity=".15"/>
+    </g>
+    <g transform="translate(-268 224)">
+      <rect width="204" height="60" rx="14" fill="#0b0b0d" stroke="#ffffff" stroke-opacity=".1"/>
+      <circle cx="30" cy="30" r="10" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+      <path d="M25 30l4 4 7-9" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+      <rect x="52" y="18" width="96" height="7" rx="3" fill="#ffffff" fill-opacity=".28"/>
+      <rect x="52" y="34" width="58" height="6" rx="3" fill="#ffffff" fill-opacity=".12"/>
+    </g>
+  </g>
+
+  <g transform="translate(80 590)">
+    <path d="M0 44h124" stroke="#ffffff" stroke-opacity=".12"/><path d="M0 44h72" stroke="url(#g)" stroke-width="2"/>
+    <text x="0" y="76" fill="#ffffff" fill-opacity=".4" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2">25:00 FOCUS TIMER</text>
+  </g>
+</svg>

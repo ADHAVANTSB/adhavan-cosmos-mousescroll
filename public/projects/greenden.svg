@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Greenden e-commerce storefront concept preview</title>
+  <desc id="desc">A plant storefront window with leaves, product cards, and a shopping bag.</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0e7490"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#06b6d4" stop-opacity=".22"/><stop offset="1" stop-color="#06b6d4" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".04"/></pattern>
+  </defs>
+  <rect width="1200" height="800" fill="#050505"/><rect width="1200" height="800" fill="url(#grid)"/>
+  <ellipse cx="840" cy="320" rx="390" ry="330" fill="url(#glow)"/>
+  <text x="80" y="110" fill="#06b6d4" font-family="JetBrains Mono, monospace" font-size="18" letter-spacing="6">06 / E-COMMERCE</text>
+  <text x="80" y="705" fill="#ffffff" font-family="Inter, sans-serif" font-size="58" font-weight="700">Greenden</text>
+  <text x="80" y="748" fill="#ffffff" fill-opacity=".45" font-family="JetBrains Mono, monospace" font-size="17" letter-spacing="2">responsive plant storefront</text>
+
+  <g transform="translate(632 150)">
+    <rect width="430" height="430" rx="26" fill="#0b0b0d" stroke="#ffffff" stroke-opacity=".12"/>
+    <rect x="0" y="0" width="430" height="58" rx="26" fill="#ffffff" fill-opacity=".03"/>
+    <text x="26" y="36" fill="#ffffff" font-family="Inter, sans-serif" font-size="16" font-weight="700">Greenden</text>
+    <g fill="#ffffff" fill-opacity=".3" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1">
+      <text x="206" y="36">HOME</text><text x="268" y="36">PLANTS</text><text x="334" y="36">CONTACT</text>
+    </g>
+    <g transform="translate(26 88)">
+      <rect width="216" height="170" rx="14" fill="#ffffff" fill-opacity=".03"/>
+      <path d="M108 138c-40 0-64-26-64-56 0-34 30-52 64-58 34 6 64 24 64 58 0 30-24 56-64 56Z" fill="url(#leaf)" stroke="#06b6d4" stroke-opacity=".35"/>
+      <path d="M108 32v100M108 76c-18-6-30-16-38-30M108 98c18-6 30-16 38-30" fill="none" stroke="#06b6d4" stroke-opacity=".5" stroke-width="2"/>
+      <rect x="72" y="154" width="72" height="8" rx="4" fill="#ffffff" fill-opacity=".2"/>
+    </g>
+    <g transform="translate(260 88)">
+      <rect width="144" height="78" rx="12" fill="url(#g)" opacity=".16" stroke="#06b6d4" stroke-opacity=".25"/>
+      <text x="16" y="30" fill="#06b6d4" font-family="JetBrains Mono, monospace" font-size="10">BEST SELLER</text>
+      <rect x="16" y="46" width="76" height="8" rx="4" fill="#ffffff" fill-opacity=".36"/>
+      <rect x="16" y="60" width="46" height="6" rx="3" fill="#ffffff" fill-opacity=".15"/>
+      <rect x="16" y="140" width="144" height="70" rx="12" fill="#ffffff" fill-opacity=".025"/>
+      <circle cx="42" cy="175" r="18" fill="url(#leaf)" opacity=".8"/>
+      <g fill="#ffffff" fill-opacity=".15"><rect x="72" y="162" width="58" height="7" rx="3"/><rect x="72" y="176" width="36" height="6" rx="3"/></g>
+    </g>
+    <g transform="translate(26 286)">
+      <rect width="378" height="112" rx="14" fill="#ffffff" fill-opacity=".025"/>
+      <g transform="translate(95 24)">
+        <path d="M0 20h44l8 62H-8Z" fill="none" stroke="#06b6d4" stroke-opacity=".65" stroke-width="2"/>
+        <path d="M12 20v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+      </g>
+      <g fill="#ffffff"><rect x="176" y="32" width="150" height="10" rx="5" fill-opacity=".32"/><rect x="176" y="54" width="112" height="7" rx="3" fill-opacity=".14"/></g>
+      <rect x="176" y="74" width="96" height="24" rx="12" fill="url(#g)"/>
+      <text x="224" y="90" text-anchor="middle" fill="#050505" font-family="Inter, sans-serif" font-size="10" font-weight="700">SHOP NOW</text>
+    </g>
+  </g>
+
+  <g transform="translate(470 480)" opacity=".7">
+    <path d="M0 40c40-80 80-80 120 0" fill="none" stroke="#06b6d4" stroke-opacity=".3"/>
+    <circle cx="0" cy="40" r="5" fill="#06b6d4"/><circle cx="120" cy="40" r="5" fill="#8b5cf6"/>
+  </g>
+</svg>

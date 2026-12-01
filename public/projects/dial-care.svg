@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Dial Care concept preview</title>
+  <desc id="desc">Appointment calendar, medical cross, and patient booking interface illustration.</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#06b6d4" stop-opacity=".28"/><stop offset="1" stop-color="#06b6d4" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".04"/></pattern>
+  </defs>
+  <rect width="1200" height="800" fill="#050505"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <ellipse cx="930" cy="210" rx="380" ry="300" fill="url(#glow)"/>
+  <text x="80" y="110" fill="#06b6d4" font-family="JetBrains Mono, monospace" font-size="18" letter-spacing="6">01 / HEALTHCARE</text>
+  <text x="80" y="705" fill="#ffffff" font-family="Inter, sans-serif" font-size="58" font-weight="700">Dial Care</text>
+  <text x="80" y="748" fill="#ffffff" fill-opacity=".45" font-family="JetBrains Mono, monospace" font-size="17" letter-spacing="2">patient appointment platform</text>
+
+  <g transform="translate(690 180)">
+    <rect x="0" y="0" width="390" height="430" rx="28" fill="#0b0b0d" stroke="#ffffff" stroke-opacity=".12"/>
+    <rect x="28" y="30" width="150" height="12" rx="6" fill="url(#g)" opacity=".9"/>
+    <rect x="28" y="56" width="86" height="8" rx="4" fill="#ffffff" opacity=".18"/>
+    <g fill="#ffffff" fill-opacity=".12">
+      <rect x="28" y="98" width="46" height="38" rx="8"/><rect x="86" y="98" width="46" height="38" rx="8"/><rect x="144" y="98" width="46" height="38" rx="8"/><rect x="202" y="98" width="46" height="38" rx="8"/><rect x="260" y="98" width="46" height="38" rx="8"/>
+      <rect x="28" y="146" width="46" height="38" rx="8"/><rect x="86" y="146" width="46" height="38" rx="8"/><rect x="202" y="146" width="46" height="38" rx="8"/><rect x="260" y="146" width="46" height="38" rx="8"/>
+      <rect x="28" y="194" width="46" height="38" rx="8"/><rect x="144" y="194" width="46" height="38" rx="8"/><rect x="202" y="194" width="46" height="38" rx="8"/><rect x="260" y="194" width="46" height="38" rx="8"/>
+    </g>
+    <rect x="144" y="146" width="46" height="38" rx="8" fill="url(#g)"/>
+    <path d="M300 222c-16-17-43-4-43 18 0 25 43 49 43 49s43-24 43-49c0-22-27-35-43-18Z" fill="none" stroke="#06b6d4" stroke-width="4" opacity=".8"/>
+    <path d="M28 296h96l18-34 24 68 22-48h176" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <rect x="28" y="344" width="150" height="42" rx="21" fill="url(#g)"/>
+    <rect x="194" y="344" width="118" height="42" rx="21" fill="none" stroke="#ffffff" stroke-opacity=".18"/>
+  </g>
+
+  <g transform="translate(520 380)" opacity=".9">
+    <circle r="66" fill="#050505" stroke="#06b6d4" stroke-opacity=".35"/>
+    <path d="M-6-32h12v26h26v12H6v26H-6V6h-26V-6h26Z" fill="url(#g)"/>
+    <circle cx="56" cy="-52" r="6" fill="#8b5cf6"/><circle cx="-62" cy="58" r="4" fill="#06b6d4"/>
+  </g>
+</svg>
