@@ -1,3 +1,5 @@
+import { asset } from "../utils/asset";
+
 export const siteConfig = {
   name: "Adhavan T S B",
   displayName: "Adhavan",
@@ -9,7 +11,7 @@ export const siteConfig = {
   experience: "2+ years",
   summary:
     "I'm a Full Stack Developer with experience building modern web applications, backend services and data-driven solutions. I work primarily with .NET, Angular, SQL Server and Microsoft Azure, with additional experience in Python-based APIs and data engineering.",
-  resumeUrl: "/Adhavan_TSB_Resume.pdf",
+  resumeUrl: asset("Adhavan_TSB_Resume.pdf"),
   resumeDownloadName: "Adhavan_TSB_Resume.pdf",
   stats: [
     { value: "2+", label: "Years Experience" },
@@ -36,10 +38,9 @@ export const about = {
   ],
   tags: [".NET Full Stack", "Data Engineering", "Microsoft Azure"],
   photo: {
-    webp: "/Adhavan-720.webp",
-    webpSrcSet:
-      "/Adhavan-400.webp 400w, /Adhavan-720.webp 720w",
-    fallback: "/Adhavan-720.jpg",
+    webp: asset("Adhavan-720.webp"),
+    webpSrcSet: `${asset("Adhavan-400.webp")} 400w, ${asset("Adhavan-720.webp")} 720w`,
+    fallback: asset("Adhavan-720.jpg"),
     alt: "Adhavan T S B",
   },
 };
